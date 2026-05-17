@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Monitor</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-title">
+        <span class="shield-icon">🛡</span>
+        <span>Privacy Monitor</span>
+      </div>
+      <button id="btn-clear" class="btn-clear" title="Limpar dados da aba">✕ Limpar</button>
+    </header>
+
+    <!-- Abas de navegação -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="summary">Resumo</button>
+      <button class="tab-btn" data-tab="third-parties">Terceiros</button>
+      <button class="tab-btn" data-tab="storage">Storage</button>
+      <button class="tab-btn" data-tab="cookies">Cookies</button>
+      <button class="tab-btn" data-tab="fingerprint">Fingerprint</button>
+      <button class="tab-btn" data-tab="threats">Ameaças</button>
+    </nav>
+
+    <!-- ── Aba: Resumo ── -->
+    <section id="tab-summary" class="tab-content active">
+      <div class="score-block">
+        <div class="score-ring-wrapper">
+          <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-track" cx="60" cy="60" r="50"/>
+            <circle id="ring-fill" class="ring-fill" cx="60" cy="60" r="50"/>
+          </svg>
+          <div class="score-center">
+            <div id="score-number" class="score-number">100</div>
+            <div id="score-label" class="score-label">Seguro</div>
+          </div>
+        </div>
+      </div>
+      <div class="counters-grid">
+        <div class="counter-card">
+          <span id="cnt-third" class="counter-value">0</span>
+          <span class="counter-label">Terceiros</span>
+        </div>
+        <div class="counter-card">
+          <span id="cnt-cookies" class="counter-value">0</span>
+          <span class="counter-label">Cookies</span>
+        </div>
+        <div class="counter-card">
+          <span id="cnt-storage" class="counter-value">0</span>
+          <span class="counter-label">Storage</span>
+        </div>
+        <div class="counter-card">
+          <span id="cnt-fp" class="counter-value">0</span>
+          <span class="counter-label">Fingerprint</span>
+        </div>
+        <div class="counter-card">
+          <span id="cnt-threats" class="counter-value">0</span>
+          <span class="counter-label">Ameaças</span>
+        </div>
+        <div class="counter-card">
+          <span id="cnt-super" class="counter-value">0</span>
+          <span class="counter-label">Supercookies</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Aba: Terceiros ── -->
+    <section id="tab-third-parties" class="tab-content">
+      <div class="section-header">
+        <span>Domínios de Terceira Parte</span>
+        <span id="cnt-third-detail" class="badge">0</span>
+      </div>
+      <div id="list-third" class="list-container">
+        <p class="empty-state">Nenhum domínio de terceira parte detectado.</p>
+      </div>
+    </section>
+
+    <!-- ── Aba: Storage ── -->
+    <section id="tab-storage" class="tab-content">
+      <div class="section-header">
+        <span>Web Storage e IndexedDB</span>
+        <span id="cnt-storage-detail" class="badge">0</span>
+      </div>
+      <div class="storage-tabs">
+        <button class="storage-tab-btn active" data-storage="local">localStorage</button>
+        <button class="storage-tab-btn" data-storage="session">sessionStorage</button>
+        <button class="storage-tab-btn" data-storage="indexedDB">IndexedDB</button>
+      </div>
+      <div id="list-storage-local" class="list-container storage-list active"></div>
+      <div id="list-storage-session" class="list-container storage-list"></div>
+      <div id="list-storage-indexeddb" class="list-container storage-list"></div>
+    </section>
+
+    <!-- ── Aba: Cookies ── -->
+    <section id="tab-cookies" class="tab-content">
+      <div class="section-header">
+        <span>Cookies</span>
+        <span id="cnt-cookies-detail" class="badge">0</span>
+      </div>
+      <div id="table-cookies" class="cookies-table-wrap">
+        <p class="empty-state">Nenhum cookie detectado.</p>
+      </div>
+    </section>
+
+    <!-- ── Aba: Fingerprinting ── -->
+    <section id="tab-fingerprint" class="tab-content">
+      <div class="section-header">
+        <span>Browser Fingerprinting</span>
+        <span id="cnt-fp-detail" class="badge">0</span>
+      </div>
+      <div id="list-fp" class="list-container">
+        <p class="empty-state">Nenhuma tentativa de fingerprinting detectada.</p>
+      </div>
+    </section>
+
+    <!-- ── Aba: Ameaças ── -->
+    <section id="tab-threats" class="tab-content">
+      <div class="section-header">
+        <span>Ameaças Detectadas</span>
+        <span id="cnt-threats-detail" class="badge">0</span>
+      </div>
+      <div id="list-threats" class="list-container">
+        <p class="empty-state">Nenhuma ameaça detectada.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
